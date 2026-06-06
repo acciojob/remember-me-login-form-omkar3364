@@ -1,11 +1,10 @@
-//your JS code here. If required.
 const form = document.getElementById("loginForm");
         const username = document.getElementById("username");
         const password = document.getElementById("password");
         const checkbox = document.getElementById("checkbox");
         const existingBtn = document.getElementById("existing");
 
-        // Check if credentials already exist
+        // Check saved data
         const savedUsername = localStorage.getItem("username");
         const savedPassword = localStorage.getItem("password");
 
@@ -13,12 +12,10 @@ const form = document.getElementById("loginForm");
             existingBtn.style.display = "block";
         }
 
-        // Form Submit
+        // Form submit
         form.addEventListener("submit", function(event) {
 
             event.preventDefault();
-
-            alert(`Logged in as ${username.value}`);
 
             if (checkbox.checked) {
 
@@ -32,9 +29,11 @@ const form = document.getElementById("loginForm");
 
             }
 
+            alert(`Logged in as ${username.value}`);
+
         });
 
-        // Existing User Login
+        // Existing user login
         existingBtn.addEventListener("click", function() {
 
             const existingUser = localStorage.getItem("username");
