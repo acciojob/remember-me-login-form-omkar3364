@@ -19,15 +19,19 @@ const form = document.getElementById("loginForm");
 
             if (checkbox.checked) {
 
-                localStorage.setItem("username", username.value);
-                localStorage.setItem("password", password.value);
+			    localStorage.setItem("username", username.value);
+			    localStorage.setItem("password", password.value);
+			
+			    existingBtn.style.display = "block";
+			
+			} else {
 
-            } else {
-
-                localStorage.removeItem("username");
-                localStorage.removeItem("password");
-
-            }
+			    localStorage.removeItem("username");
+			    localStorage.removeItem("password");
+			
+			    existingBtn.style.display = "none";
+			
+			}
 
             alert(`Logged in as ${username.value}`);
 
