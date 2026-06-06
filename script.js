@@ -1,47 +1,50 @@
 const form = document.getElementById("loginForm");
-        const username = document.getElementById("username");
-        const password = document.getElementById("password");
-        const checkbox = document.getElementById("checkbox");
-        const existingBtn = document.getElementById("existing");
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+const checkbox = document.getElementById("checkbox");
+const existingBtn = document.getElementById("existing");
 
-        // Check saved data
-        const savedUsername = localStorage.getItem("username");
-        const savedPassword = localStorage.getItem("password");
+// Hide button initially
+existingBtn.hidden = true;
 
-        if (savedUsername && savedPassword) {
-            existingBtn.style.display = "block";
-        }
+// Check saved credentials
+const savedUsername = localStorage.getItem("username");
+const savedPassword = localStorage.getItem("password");
 
-        // Form submit
-        form.addEventListener("submit", function(event) {
+// Show button if credentials exist
+if (savedUsername && savedPassword) {
+    existingBtn.hidden = false;
+}
 
-            event.preventDefault();
+// Form submit
+form.addEventListener("submit", function(event) {
 
-            if (checkbox.checked) {
+    event.preventDefault();
 
-			    localStorage.setItem("username", username.value);
-			    localStorage.setItem("password", password.value);
-			
-			    existingBtn.style.display = "block";
-			
-			} else {
+    alert(`Logged in as ${username.value}`);
 
-			    localStorage.removeItem("username");
-			    localStorage.removeItem("password");
-			
-			    existingBtn.style.display = "none";
-			
-			}
+    if (checkbox.checked) {
 
-            alert(`Logged in as ${username.value}`);
+        localStorage.setItem("username", username.value);
+        localStorage.setItem("password", password.value);
 
-        });
+        existingBtn.hidden = false;
 
-        // Existing user login
-        existingBtn.addEventListener("click", function() {
+    } else {
 
-            const existingUser = localStorage.getItem("username");
+        localStorage.removeItem("username");
+        localStorage.removeItem("password");
 
-            alert(`Logged in as ${existingUser}`);
+        existingBtn.hidden = true;
+    }
 
-        });
+});
+
+// Existing user login
+existingBtn.addEventListener("click", function() {
+
+    const existingUser = localStorage.getItem("username");
+
+    alert(`Logged in as ${existingUser}`);
+
+});
